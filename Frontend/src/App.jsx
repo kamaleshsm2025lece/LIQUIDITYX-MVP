@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./style.css";
 
-const API_URL = "http://localhost:5000/api/yields";
+const API_URL = "https://liquidityx-mvp-1.onrender.com/api/yields";
 
 const money = (value) => {
   if (!Number.isFinite(Number(value))) return "—";
