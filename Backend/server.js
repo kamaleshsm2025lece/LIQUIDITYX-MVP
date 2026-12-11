@@ -13,14 +13,18 @@ const yieldsRouter = require("./src/routes/yields");
 const app = express();
 
 // Allow both Vite development ports
+// Allow local development and deployed Vercel frontend
+const allowedOrigins = [
+  process.env.CLIENT_ORIGIN,
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:5174"
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "http://127.0.0.1:5173",
-      "http://127.0.0.1:5174"
-    ]
+    origin: allowedOrigins
   })
 );
 
